@@ -1,6 +1,7 @@
-export class BasePattern {
-    constructor(public pattern: string) {}
-    apply(pattern: string): string {
-        return pattern;
+import { Pattern } from './patternInterface';
+
+export class BasePattern implements Pattern {
+    apply(input: string): string {
+        return input;
     }
 }
