@@ -1,7 +1,15 @@
-import { Pattern } from './patternInterface';
-
-export class BasePattern implements Pattern {
-    apply(input: string): string {
-        return input;
+export abstract class BasePattern {
+    abstract transform(name: string): string;
+    
+    protected capitalizeFirstLetter(str: string): string {
+        return str.charAt(0).toUpperCase() + str.slice(1);
+    }
+    
+    protected toLowerCase(str: string): string {
+        return str.toLowerCase();
+    }
+    
+    protected toUpperCase(str: string): string {
+        return str.toUpperCase();
     }
 }
