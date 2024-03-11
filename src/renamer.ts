@@ -1,8 +1,11 @@
-import { validatePatterns } from './utils/patternValidator';
+import { config } from './config';
+import { preserveMetadata } from '../utils/preserveMetadata';
 
-const renamer = (files: string[], patterns: string[]) => {
-    const validPatterns = validatePatterns(patterns);
-    // existing code
-};
-
-export default renamer;
+export class Renamer {
+  async renameFiles(files: string[]): Promise<void> {
+    if (config.preserveMetadata) {
+      await preserveMetadata(files);
+    }
+    // Existing file renaming logic...
+  }
+}
