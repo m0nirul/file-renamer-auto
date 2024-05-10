@@ -1,8 +1,9 @@
-export const isValidPattern = (pattern: string): boolean => {
-    const patternRegex = /^\w+(\s*\w+)*$/;
-    return patternRegex.test(pattern);
-};
+import { PatternInterface } from '../patterns/patternInterface';
 
-export const validatePatterns = (patterns: string[]): string[] => {
-    return patterns.filter(isValidPattern);
-};
+export class PatternValidator {
+    static validate(pattern: PatternInterface): boolean {
+        // Basic validation logic
+        return pattern !== null && typeof pattern.apply === 'function';
+    }
+}
+
