@@ -1,6 +1,6 @@
-export const isValidDate = (dateString: string): boolean => {
-    const date = new Date(dateString);
-    return !isNaN(date.getTime());
+export const validateDatePattern = (pattern: string): boolean => {
+    const dateRegex = /\d{4}-\d{2}-\d{2}/;
+    return dateRegex.test(pattern);
 };
 
 export const formatDate = (date: Date): string => {
