@@ -1,10 +1,11 @@
-import { BasePattern } from './basePattern';
+import { PatternInterface } from './patternInterface';
 
-export class CustomPattern extends BasePattern {
-    constructor(pattern: string) {
-        super(pattern);
-    }
-    apply(pattern: string): string {
-        return super.apply(pattern);
+class CustomPattern implements PatternInterface {
+    constructor(private pattern: string) {}
+
+    apply(fileName: string): string {
+        return fileName.replace(/\$\{custom\}/, this.pattern);
     }
 }
+
+export default CustomPattern;
