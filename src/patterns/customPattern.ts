@@ -1,11 +1,16 @@
 import { PatternInterface } from './patternInterface';
+import { validatePattern } from '../utils/patternValidator';
 
-class CustomPattern implements PatternInterface {
-    constructor(private pattern: string) {}
+export class CustomPattern implements PatternInterface {
+    name: string;
+    apply: (filename: string) => string;
 
-    apply(fileName: string): string {
-        return fileName.replace(/\$\{custom\}/, this.pattern);
+    constructor(name: string, apply: (filename: string) => string) {
+        this.name = name;
+        this.apply = apply;
+    }
+
+    validate(): boolean {
+        return validatePattern(this);
     }
 }
-
-export default CustomPattern;

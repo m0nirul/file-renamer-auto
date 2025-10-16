@@ -1,8 +1,16 @@
 import { PatternInterface } from '../patterns/patternInterface';
 
-const validatePattern = (pattern: PatternInterface): boolean => {
-    const requiredFields = ['name', 'regex'];
-    return requiredFields.every(field => field in pattern) && typeof pattern.regex === 'string';
+export const validatePattern = (pattern: PatternInterface): boolean => {
+    // Basic validation logic
+    if (!pattern.name || typeof pattern.name !== 'string') {
+        return false;
+    }
+    if (!pattern.apply || typeof pattern.apply !== 'function') {
+        return false;
+    }
+    return true;
 };
 
-export { validatePattern };
+export const validatePatterns = (patterns: PatternInterface[]): boolean => {
+    return patterns.every(validatePattern);
+};
